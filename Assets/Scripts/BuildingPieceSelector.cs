@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class BuildingPieceSelector : MonoBehaviour
@@ -9,46 +8,54 @@ public class BuildingPieceSelector : MonoBehaviour
     public float maximumDetectionDistance = 10f;
     public InputActionReference detachPieceAction;
 
-    public void Update()
+    private void Update()
     {
         DetectBuildingPiece();
     }
 
-    public void OnEnable()
+    private void OnEnable()
     {
-        detachPieceAction.action.Enable();
-        detachPieceAction.action.performed += OnDetachPiece;
+        if (detachPieceAction != null)
+        {
+            detachPieceAction.action.Enable();
+            detachPieceAction.action.performed += OnDetachPiece;
+        }
     }
 
     private void OnDisable()
     {
-        detachPieceAction.action.performed -= OnDetachPiece;
-        detachPieceAction.action.Disable();
+        if (detachPieceAction != null)
+        {
+            detachPieceAction.action.performed -= OnDetachPiece;
+            detachPieceAction.action.Disable();
+        }
     }
 
     private void DetectBuildingPiece()
     {
-        RaycastHit hit;
+        if (controllerTransform == null)
+            return;
 
-        if (Physics.Raycast(controllerTransform.position, controllerTransform.forward, out hit,
+        if (Physics.Raycast(controllerTransform.position, controllerTransform.forward, out RaycastHit hit,
                 maximumDetectionDistance))
         {
-            buildingPiece = hit.collider.GetComponent<BuildingPiece>();
+            buildingPiece = hit.collider.GetComponentInParent<BuildingPiece>();
         }
         else
         {
             buildingPiece = null;
         }
     }
-    
+
     private void OnDetachPiece(InputAction.CallbackContext context)
     {
-        if (buildingPiece.buildingStructure == null)
+        if (buildingPiece == null || buildingPiece.buildingStructure == null)
             return;
-        
-        if(!buildingPiece.transform.IsChildOf(buildingPiece.buildingStructure))
+
+        if (!buildingPiece.transform.IsChildOf(buildingPiece.buildingStructure))
             return;
-        
+
         buildingPiece.DetachFromStructure();
+        buildingPiece = null;
     }
 }

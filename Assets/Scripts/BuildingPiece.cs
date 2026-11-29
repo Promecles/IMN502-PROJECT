@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -8,175 +7,240 @@ public class BuildingPiece : MonoBehaviour
 {
     private XRGrabInteractable grabInteractable;
     private Rigidbody objectRigidBody;
-    
+    private Collider objectCollider;
+
     public Transform buildingZone;
     public Transform buildingStructure;
 
+    [Header("Snapping Settings")]
+    public float snapRadius = 1.5f;
+
     private bool isPartOfStructure;
-    
-    private Collider objectCollider;
+    private bool isConnecting;
+    private bool isGrabbed;
 
     private void Awake()
     {
-        grabInteractable = GetComponent<XRGrabInteractable>();
-        objectRigidBody = GetComponent<Rigidbody>();
         objectCollider = GetComponent<Collider>();
-        
-        grabInteractable.selectExited.AddListener(OnReleased);
-        grabInteractable.selectEntered.AddListener(OnPickUp);
+        objectRigidBody = GetComponent<Rigidbody>();
+        grabInteractable = GetComponent<XRGrabInteractable>();
+
+        if (grabInteractable != null)
+        {
+            grabInteractable.selectExited.AddListener(OnReleased);
+            grabInteractable.selectEntered.AddListener(OnPickUp);
+        }
     }
 
-    private void OnReleased(SelectExitEventArgs args)
+    private void OnDestroy()
     {
-        objectRigidBody.isKinematic = true;
-        
-        SnapToGrid();
-
-        if (isPartOfStructure)
-            return;
-        
-        objectRigidBody.isKinematic = false;
-        objectRigidBody.linearVelocity = Vector3.zero;
-        objectRigidBody.angularVelocity = Vector3.zero;
-        
-        Debug.Log("Object released !");
+        if (grabInteractable != null)
+        {
+            grabInteractable.selectExited.RemoveListener(OnReleased);
+            grabInteractable.selectEntered.RemoveListener(OnPickUp);
+        }
     }
 
     private void OnPickUp(SelectEnterEventArgs args)
     {
-        objectRigidBody.isKinematic = false;
+        isGrabbed = true;
+
+        if (objectRigidBody != null)
+            objectRigidBody.isKinematic = false;
+    }
+
+    private void OnReleased(SelectExitEventArgs args)
+    {
+        isGrabbed = false;
+
+        if (isPartOfStructure || isConnecting)
+            return;
+
+        StartCoroutine(DelayedSnap());
+    }
+
+    private IEnumerator DelayedSnap()
+    {
+        yield return new WaitForFixedUpdate();
+
+        if (isGrabbed || isPartOfStructure || isConnecting)
+            yield break;
+
+        if (objectRigidBody != null)
+            objectRigidBody.isKinematic = true;
+
+        SnapToGrid();
+
+        if (!isPartOfStructure && objectRigidBody != null)
+        {
+            objectRigidBody.isKinematic = false;
+            objectRigidBody.linearVelocity = Vector3.zero;
+            objectRigidBody.angularVelocity = Vector3.zero;
+        }
     }
 
     private void SnapToGrid()
     {
-        Debug.Log($"Building zone position: {buildingZone.position}");
-        Debug.Log($"Before: {transform.position}");
-        float xPosition = Mathf.Round((transform.position.x - buildingZone.position.x) / 1f) * 1f;
-        float zPosition = Mathf.Round((transform.position.z - buildingZone.position.z) / 1f) * 1f;
-
-        Collider[] nearbyColliders = Physics.OverlapSphere(transform.position, 2f);
+        Collider[] nearbyColliders = Physics.OverlapSphere(
+            transform.position,
+            snapRadius,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Collide
+        );
 
         BuildingPiece hitPiece = null;
-        float closesDistance = float.MaxValue;
+        float closestDistance = float.MaxValue;
 
         foreach (Collider nearbyCollider in nearbyColliders)
         {
-            BuildingPiece piece = nearbyCollider.GetComponent<BuildingPiece>();
-            
-            if (piece == null || piece == this)
+            BuildingPiece piece = nearbyCollider.GetComponentInParent<BuildingPiece>();
+
+            if (piece == null || piece == this || piece.isGrabbed)
                 continue;
 
             float distance = Vector3.Distance(transform.position, piece.transform.position);
 
-            if (distance < closesDistance)
+            if (distance < closestDistance)
             {
-                closesDistance = distance;
+                closestDistance = distance;
                 hitPiece = piece;
             }
         }
-        
+
         if (hitPiece == null)
+        {
+            Debug.Log($"{name}: No BuildingPiece found within {snapRadius}m.");
             return;
-        
-        Vector3 rotation = new Vector3(Mathf.Round(transform.eulerAngles.x / 90) * 90, Mathf.Round(transform.eulerAngles.y / 90) * 90, Mathf.Round(transform.eulerAngles.z / 90) * 90);
-        transform.eulerAngles = rotation;
+        }
+
+        Debug.Log($"{name}: Snapping to {hitPiece.name}!");
+
+        Quaternion relativeRot = Quaternion.Inverse(hitPiece.transform.rotation) * transform.rotation;
+        Vector3 relativeEuler = relativeRot.eulerAngles;
+        Vector3 snappedEuler = new Vector3(
+            Mathf.Round(relativeEuler.x / 90f) * 90f,
+            Mathf.Round(relativeEuler.y / 90f) * 90f,
+            Mathf.Round(relativeEuler.z / 90f) * 90f
+        );
+        transform.rotation = hitPiece.transform.rotation * Quaternion.Euler(snappedEuler);
         Physics.SyncTransforms();
 
-        float verticalExtent = objectCollider.bounds.extents.y;
+        Vector3 localDirection = hitPiece.transform.InverseTransformDirection(
+            transform.position - hitPiece.transform.position
+        );
 
-        float newY = buildingZone.position.y + verticalExtent;
-        
-        objectCollider.enabled = false;
-        
-        if (hitPiece != null)
+        if (Mathf.Abs(localDirection.x) > Mathf.Abs(localDirection.y) &&
+            Mathf.Abs(localDirection.x) > Mathf.Abs(localDirection.z))
         {
-            transform.rotation = hitPiece.transform.rotation;
-            Physics.SyncTransforms();
-            
-            Vector3 localDirection = hitPiece.transform.InverseTransformDirection(
-                transform.position - hitPiece.transform.position
-            );
-
-            if (Mathf.Abs(localDirection.x) > Mathf.Abs(localDirection.y) &&
-                Mathf.Abs(localDirection.x) > Mathf.Abs(localDirection.z))
-            {
-                localDirection = new Vector3(Mathf.Sign(localDirection.x), 0, 0);
-            }
-            else if (Mathf.Abs(localDirection.y) > Mathf.Abs(localDirection.z))
-            {
-                localDirection = new Vector3(0, Mathf.Sign(localDirection.y), 0);
-            }
-            else
-            {
-                localDirection = new Vector3(0, 0, Mathf.Sign(localDirection.z));
-            }
-
-            Vector3 direction = hitPiece.transform.TransformDirection(localDirection);
-
-            verticalExtent = objectCollider.bounds.extents.y;
-
-            Vector3 newPosition = hitPiece.transform.position + direction;
-
-            xPosition = newPosition.x - buildingZone.position.x;
-            zPosition = newPosition.z - buildingZone.position.z;
-            newY = newPosition.y;
+            localDirection = new Vector3(Mathf.Sign(localDirection.x), 0, 0);
+        }
+        else if (Mathf.Abs(localDirection.y) > Mathf.Abs(localDirection.z))
+        {
+            localDirection = new Vector3(0, Mathf.Sign(localDirection.y), 0);
+        }
+        else
+        {
+            localDirection = new Vector3(0, 0, Mathf.Sign(localDirection.z));
         }
 
-        objectCollider.enabled = true;
-        
-        transform.position = new Vector3(xPosition + buildingZone.position.x, newY, zPosition + buildingZone.position.z);
+        Vector3 direction = hitPiece.transform.TransformDirection(localDirection);
 
-        if (buildingStructure == null)
-        {
-            buildingStructure = hitPiece.buildingStructure;
-            if (buildingStructure == null)
-            {
-                GameObject newStructure = new GameObject("BuildingStructure");
-                buildingStructure = newStructure.transform;
+        Vector3 farPointOnHit = hitPiece.transform.position + direction * 10f;
+        Vector3 hitSurfacePoint = hitPiece.objectCollider.ClosestPoint(farPointOnHit);
 
-                Rigidbody structureRigidbody = newStructure.AddComponent<Rigidbody>();
-                structureRigidbody.useGravity = true;
+        Vector3 farPointOnSelf = transform.position - direction * 10f;
+        Vector3 selfSurfacePoint = objectCollider.ClosestPoint(farPointOnSelf);
 
-                newStructure.AddComponent<XRGrabInteractable>();
-            }
-        }
-        
-        buildingStructure.position = hitPiece.transform.position;
-        
-        hitPiece.transform.SetParent(buildingStructure);
-        hitPiece.buildingStructure = buildingStructure;
-        transform.SetParent(buildingStructure);
+        Vector3 selfPivotToSurface = selfSurfacePoint - transform.position;
+        transform.position = hitSurfacePoint - selfPivotToSurface;
 
-        hitPiece.grabInteractable.enabled = false;
-        grabInteractable.enabled = false;
-
-        Destroy(hitPiece.grabInteractable);
-        Destroy(grabInteractable);
-        
-        buildingStructure.GetComponent<XRGrabInteractable>().enabled = true;
-
-        hitPiece.isPartOfStructure = true;
-        isPartOfStructure = true;
-
-        StartCoroutine(RemoveRigidBodies(hitPiece));
-        
-        Debug.Log($"After: {transform.position}");
+        ConnectToStructure(hitPiece);
     }
 
-    private IEnumerator RemoveRigidBodies(BuildingPiece piece)
+    private void ConnectToStructure(BuildingPiece hitPiece)
+    {
+        if (isConnecting || hitPiece.isConnecting)
+            return;
+
+        isConnecting = true;
+        hitPiece.isConnecting = true;
+
+        Transform structure = hitPiece.buildingStructure;
+
+        if (structure == null)
+        {
+            GameObject newStructure = new GameObject("BuildingStructure");
+            structure = newStructure.transform;
+            structure.position = hitPiece.transform.position;
+
+            Rigidbody body = newStructure.AddComponent<Rigidbody>();
+            body.useGravity = true;
+            body.isKinematic = true;
+        }
+
+        buildingStructure = structure;
+        hitPiece.buildingStructure = structure;
+
+        transform.SetParent(structure, true);
+        hitPiece.transform.SetParent(structure, true);
+
+        DisableIndividualInteraction();
+        hitPiece.DisableIndividualInteraction();
+
+        isPartOfStructure = true;
+        hitPiece.isPartOfStructure = true;
+
+        StartCoroutine(FinishConnection(structure, hitPiece));
+    }
+
+
+    private IEnumerator FinishConnection(Transform structure, BuildingPiece hitPiece)
     {
         yield return null;
+        yield return new WaitForFixedUpdate();
 
-        Destroy(piece.objectRigidBody);
-        Destroy(objectRigidBody);
+        Physics.SyncTransforms();
+
+        Rigidbody body = structure.GetComponent<Rigidbody>();
+        body.useGravity = true;
+        body.detectCollisions = true;
+        body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        body.interpolation = RigidbodyInterpolation.Interpolate;
+        body.isKinematic = false;
+
+        isConnecting = false;
+        hitPiece.isConnecting = false;
+    }
+
+
+    private void DisableIndividualInteraction()
+    {
+        if (grabInteractable != null)
+        {
+            grabInteractable.selectExited.RemoveListener(OnReleased);
+            grabInteractable.selectEntered.RemoveListener(OnPickUp);
+            Destroy(grabInteractable);
+            grabInteractable = null;
+        }
+
+        if (objectRigidBody != null)
+        {
+            Destroy(objectRigidBody);
+            objectRigidBody = null;
+        }
     }
 
     public void DetachFromStructure()
     {
-        XRGrabInteractable structureInteractable = buildingStructure.GetComponent<XRGrabInteractable>();
-        structureInteractable.colliders.Remove(objectCollider);
-        
-        transform.SetParent(null);
+        if (buildingStructure == null)
+            return;
+
+        Transform oldStructure = buildingStructure;
+
+        transform.SetParent(null, true);
+
+        buildingStructure = null;
+        isPartOfStructure = false;
 
         objectRigidBody = gameObject.AddComponent<Rigidbody>();
         objectRigidBody.useGravity = true;
@@ -186,7 +250,27 @@ public class BuildingPiece : MonoBehaviour
         grabInteractable.selectExited.AddListener(OnReleased);
         grabInteractable.selectEntered.AddListener(OnPickUp);
 
-        isPartOfStructure = false;
-        buildingStructure = null;
+        StartCoroutine(RefreshRemainingStructure(oldStructure));
     }
+
+    private IEnumerator RefreshRemainingStructure(Transform structure)
+    {
+        yield return null;
+        yield return new WaitForFixedUpdate();
+
+        if (structure == null)
+            yield break;
+
+        if (structure.childCount <= 1)
+        {
+            if (structure.childCount == 1)
+            {
+                BuildingPiece lastPiece = structure.GetChild(0).GetComponent<BuildingPiece>();
+                if (lastPiece != null)
+                    lastPiece.DetachFromStructure();
+            }
+            Destroy(structure.gameObject);
+        }
+    }
+
 }
