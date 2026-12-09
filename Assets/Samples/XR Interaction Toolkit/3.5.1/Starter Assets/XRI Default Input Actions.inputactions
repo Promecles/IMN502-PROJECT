@@ -2150,7 +2150,7 @@
                     "name": "Activate",
                     "type": "Button",
                     "id": "41976d89-60de-4deb-bff9-16b4af96b290",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false,
@@ -2249,7 +2249,7 @@
                 {
                     "name": "DetachPiece",
                     "type": "Button",
-                    "id": "4a364089-0663-4e15-ab89-a51ffe6e0672",
+                    "id": "bc454d8c-d6d8-44dd-927e-7d7ca881a098",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -2656,7 +2656,7 @@
                 },
                 {
                     "name": "",
-                    "id": "7981cc6a-e745-481b-bc02-ef8c0491b432",
+                    "id": "30050473-54ee-4224-81de-09da39f1b94f",
                     "path": "<XRController>{RightHand}/{SecondaryButton}",
                     "interactions": "",
                     "processors": "",
