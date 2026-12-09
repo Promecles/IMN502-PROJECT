@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3360997707903872803}
   - component: {fileID: 2003585344813633842}
   - component: {fileID: 8932422791639585559}
+  - component: {fileID: 5628971261973120157}
   m_Layer: 0
   m_Name: SM_Spool_01a_LOD0
   m_TagString: Untagged
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5628971261973120157
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230239932013674294}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7037336969323387837, guid: 4176be3d823f19f4e803d36deb6021f3, type: 3}
 --- !u!1 &2210055495226687311
 GameObject:
   m_ObjectHideFlags: 0

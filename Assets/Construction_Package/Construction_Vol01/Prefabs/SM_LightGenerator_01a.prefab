@@ -439,6 +439,7 @@ GameObject:
   - component: {fileID: 473420460247301956}
   - component: {fileID: 2174357683205017316}
   - component: {fileID: 1089659666888229195}
+  - component: {fileID: 5933582672143575570}
   m_Layer: 0
   m_Name: SM_LightGenerator_Assembled_01a_SM_LightGenerator_v01_LOD0
   m_TagString: Untagged
@@ -519,3 +520,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5933582672143575570
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8568472456879647317}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2543525647644711737, guid: c99b94e26ab24e94db68f9e34c31d778, type: 3}

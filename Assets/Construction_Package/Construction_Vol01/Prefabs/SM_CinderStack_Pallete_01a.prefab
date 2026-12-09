@@ -101,6 +101,7 @@ GameObject:
   - component: {fileID: 1429939935796244600}
   - component: {fileID: 1371725970707779036}
   - component: {fileID: 183431820865414018}
+  - component: {fileID: 8944961192275145376}
   m_Layer: 0
   m_Name: SM_CinderStack_Pallete_01a_LOD0
   m_TagString: Untagged
@@ -180,6 +181,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8944961192275145376
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5423864745268501780}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -408616323372478591, guid: 09a153dfb1cce61418fd4902cfb1b7bb, type: 3}
 --- !u!1 &6107519400506860455
 GameObject:
   m_ObjectHideFlags: 0

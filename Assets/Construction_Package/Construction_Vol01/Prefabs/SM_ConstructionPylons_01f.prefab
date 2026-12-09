@@ -435,6 +435,7 @@ GameObject:
   - component: {fileID: 3564307572750089914}
   - component: {fileID: 6490112851600811370}
   - component: {fileID: 1094078230608068607}
+  - component: {fileID: 8769484119646434041}
   m_Layer: 0
   m_Name: SM_ConstructionPylons_01f_LOD0
   m_TagString: Untagged
@@ -514,3 +515,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8769484119646434041
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8840620305920968818}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3381213792393700786, guid: cb47b54f9950e1d468a6b718a72e0702, type: 3}

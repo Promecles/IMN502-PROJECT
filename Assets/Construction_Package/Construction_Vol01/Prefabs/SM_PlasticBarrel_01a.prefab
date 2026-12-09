@@ -191,6 +191,7 @@ GameObject:
   - component: {fileID: 329555576074313350}
   - component: {fileID: 3370713837982224828}
   - component: {fileID: 3199550230352816695}
+  - component: {fileID: 63212311746962412}
   m_Layer: 0
   m_Name: SM_PlasticBarrel_01a_LOD0
   m_TagString: Untagged
@@ -270,6 +271,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &63212311746962412
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3644373541496201768}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3344999761066847166, guid: 2136dd3eeb06df8488c97a43d40cccbe, type: 3}
 --- !u!1 &3679900862546965740
 GameObject:
   m_ObjectHideFlags: 0

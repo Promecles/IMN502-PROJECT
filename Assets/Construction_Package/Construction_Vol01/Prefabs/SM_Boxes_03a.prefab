@@ -159,6 +159,7 @@ GameObject:
   - component: {fileID: 262892442165240055}
   - component: {fileID: 4110157072527162835}
   - component: {fileID: 1292990019885613608}
+  - component: {fileID: 6084784403261351819}
   m_Layer: 0
   m_Name: SM_Boxes_03a_polySurface9_LOD0
   m_TagString: Untagged
@@ -238,6 +239,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6084784403261351819
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6744771052056542844}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3234253305008883143, guid: 9fa5f2baf28e6c9448371b2b75454007, type: 3}
 --- !u!1 &7596266649418763429
 GameObject:
   m_ObjectHideFlags: 0
