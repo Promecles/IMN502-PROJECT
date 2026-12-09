@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 6373507791894204452}
   - component: {fileID: 7959833057729313918}
   - component: {fileID: 878383892114324354}
+  - component: {fileID: 9085530188320271244}
   m_Layer: 0
   m_Name: SM_BrickPaletteStack_Brick_01a_LOD0
   m_TagString: Untagged
@@ -213,6 +214,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &9085530188320271244
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4223621504717485479}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 886813290329951851, guid: 42ade7201713d59479bfc14fb82007ae, type: 3}
 --- !u!1 &6407932392031365341
 GameObject:
   m_ObjectHideFlags: 0

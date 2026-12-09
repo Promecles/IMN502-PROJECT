@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7852650162171815649}
   - component: {fileID: 6422927301502440838}
   - component: {fileID: 2368754667456719177}
+  - component: {fileID: 6580870272327867989}
   m_Layer: 0
   m_Name: SM_ConcreteBag_04a_SM_ConcreteBag_04a_LOD0
   m_TagString: Untagged
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6580870272327867989
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955190983552243829}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6420656339843816227, guid: f4b9209b89cced14ca0bcd626f5abd27, type: 3}
 --- !u!1 &1972123593885924477
 GameObject:
   m_ObjectHideFlags: 0

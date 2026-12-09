@@ -226,6 +226,7 @@ GameObject:
   - component: {fileID: 8997722997376808233}
   - component: {fileID: 5628434811553338747}
   - component: {fileID: 8709388357004353789}
+  - component: {fileID: 3342738985885947050}
   m_Layer: 0
   m_Name: SM_Tarp_03a_Group64181_LOD0
   m_TagString: Untagged
@@ -305,6 +306,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3342738985885947050
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6436895247019000730}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 1087876036240798905, guid: 52c0ad50ff006024abe18e588f7051d4, type: 3}
 --- !u!1 &7069248160748436944
 GameObject:
   m_ObjectHideFlags: 0

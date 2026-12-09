@@ -155,6 +155,7 @@ GameObject:
   - component: {fileID: 7521110501795264051}
   - component: {fileID: 3623720199598751004}
   - component: {fileID: 8752092461298823936}
+  - component: {fileID: 3587386908116739079}
   m_Layer: 0
   m_Name: SM_ConcretePipe_03a_LOD0
   m_TagString: Untagged
@@ -234,6 +235,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3587386908116739079
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717814341528865908}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3288614719130449476, guid: bf41418c852e36f4eae6f7a1a29d2097, type: 3}
 --- !u!1 &1987347629136264140
 GameObject:
   m_ObjectHideFlags: 0

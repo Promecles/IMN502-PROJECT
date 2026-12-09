@@ -439,6 +439,7 @@ GameObject:
   - component: {fileID: 97414760760962698}
   - component: {fileID: 2486079529344474332}
   - component: {fileID: 7921985603980215201}
+  - component: {fileID: 5791144123226870538}
   m_Layer: 0
   m_Name: SM_FreightContainer_01a_SM_FreightContainer_01_LOD0
   m_TagString: Untagged
@@ -519,3 +520,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5791144123226870538
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9149182250842662499}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4297244643431228179, guid: b6c12700fc6e93942af9c456c5f2ff97, type: 3}

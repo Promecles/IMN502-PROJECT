@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 8223775083796178159}
   - component: {fileID: 1726772520902154298}
   - component: {fileID: 2721348375906866185}
+  - component: {fileID: 220409501442776600}
   m_Layer: 0
   m_Name: SM_Boxes_02a_box_024_LOD0
   m_TagString: Untagged
@@ -123,6 +124,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &220409501442776600
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7230065654361008438}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7667461689144228109, guid: 97f4432ea9f98924cac4e316788372f3, type: 3}
 --- !u!1 &7786079296157359361
 GameObject:
   m_ObjectHideFlags: 0

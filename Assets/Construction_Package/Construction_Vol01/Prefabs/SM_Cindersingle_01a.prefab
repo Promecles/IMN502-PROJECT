@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1218985794476551472}
   - component: {fileID: 6238951062740616548}
   - component: {fileID: 8477412765040156350}
+  - component: {fileID: 2630496583888447124}
   m_Layer: 0
   m_Name: SM_Cindersingle_01a_LOD0
   m_TagString: Untagged
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &2630496583888447124
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701262761492536}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6685512604553799226, guid: e4a0067b4b2da0948818339376d325dd, type: 3}
 --- !u!1 &1155427729079578028
 GameObject:
   m_ObjectHideFlags: 0

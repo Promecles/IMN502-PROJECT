@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 795033100287894592}
   - component: {fileID: 4589402439610006753}
   - component: {fileID: 353772143094693563}
+  - component: {fileID: 3862726178823095566}
   m_Layer: 0
   m_Name: SM_Drywall_01a_polySurface1_LOD0
   m_TagString: Untagged
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3862726178823095566
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261614738529848045}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2236139013290534442, guid: 749d872a867bb864ea7adb433fe3fed2, type: 3}
 --- !u!1 &927567493801359888
 GameObject:
   m_ObjectHideFlags: 0

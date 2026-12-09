@@ -436,6 +436,7 @@ GameObject:
   - component: {fileID: 8993997036743426681}
   - component: {fileID: 3899269761730543323}
   - component: {fileID: 1761822667647462464}
+  - component: {fileID: 5883802603963619722}
   m_Layer: 0
   m_Name: SM_Rebar_01a_LOD0
   m_TagString: Untagged
@@ -515,3 +516,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5883802603963619722
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8814239072809842060}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7912656481173714697, guid: 73e4cb18d58c3c048a7f2e8fc93dff5c, type: 3}

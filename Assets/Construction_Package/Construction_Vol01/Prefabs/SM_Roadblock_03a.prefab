@@ -311,6 +311,7 @@ GameObject:
   - component: {fileID: 9093219439080848245}
   - component: {fileID: 7252892810754214055}
   - component: {fileID: 2034628270190977262}
+  - component: {fileID: 8203566618562599328}
   m_Layer: 0
   m_Name: SM_Roadblock_03a_LOD0
   m_TagString: Untagged
@@ -390,6 +391,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8203566618562599328
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8281435268211769104}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2103915981169152564, guid: a18bb37b0ac8f2f42aee60b8bdf8b609, type: 3}
 --- !u!1 &8429072980926350660
 GameObject:
   m_ObjectHideFlags: 0
